@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>昆数星启 - 数据驱动未来</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif;scroll-behavior:smooth}
+    body{background:#080810;color:#fff;overflow-x:hidden}
+    #particle{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .light{position:fixed;width:600px;height:600px;background:radial-gradient(circle,rgba(120,80,255,0.25),transparent 60%);transform:translate(-50%,-50%);pointer-events:none;z-index:1;transition:.1s ease}
+    nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 8%;background:rgba(0,0,0,.6);backdrop-filter:blur(12px);z-index:99}
+    .logo{font-size:26px;font-weight:bold;background:linear-gradient(90deg,#7f53ff,#ff53c0);-webkit-background-clip:text;color:transparent}
+    .nav-links a{color:#ccc;margin:0 20px;text-decoration:none;font-size:16px;transition:.3s}
+    .nav-links a:hover{color:#fff;text-shadow:0 0 12px #7f53ff}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 20px;position:relative;z-index:2}
+    .hero h1{font-size:clamp(38px,8vw,86px);background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;color:transparent;margin-bottom:24px}
+    .hero p{font-size:19px;color:#aaa;max-width:720px;margin-bottom:44px;line-height:1.7}
+    .btn{padding:16px 42px;border-radius:50px;background:linear-gradient(90deg,#6366f1,#a855f7);color:#fff;font-size:17px;border:none;cursor:pointer;transition:.3s;box-shadow:0 0 24px rgba(99,102,241,.4);text-decoration:none}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 0 36px rgba(99,102,241,.7)}
+    .section{min-height:100vh;padding:100px 8%;position:relative;z-index:2}
+    .section-title{text-align:center;margin-bottom:60px}
+    .section-title h2{font-size:clamp(28px,5vw,42px);background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;color:transparent;margin-bottom:15px}
+    .section-title p{color:#aaa;font-size:18px;max-width:700px;margin:0 auto}
+    .project-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:30px}
+    .project-card{background:rgba(255,255,255,.05);border-radius:15px;padding:30px;transition:.3s;border:1px solid rgba(120,80,255,.1)}
+    .project-card:hover{transform:translateY(-10px);border-color:rgba(120,80,255,.3)}
+    .project-card h3{font-size:22px;margin-bottom:15px}
+    .project-card p{color:#aaa;line-height:1.6;margin-bottom:20px}
+    .data-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;text-align:center;margin-top:40px}
+    .data-item h3{font-size:42px;background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;color:transparent;margin-bottom:10px}
+    .data-item p{color:#aaa}
+    .about-text p{color:#aaa;line-height:1.8;font-size:17px;margin-bottom:20px}
+    .contact-form{max-width:700px;margin:0 auto;background:rgba(255,255,255,.05);padding:40px;border-radius:15px}
+    .form-group{margin-bottom:25px}
+    .form-group input,.form-group textarea{width:100%;padding:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:#fff;font-size:16px;outline:none}
+    .form-group textarea{min-height:150px}
+    footer{padding:40px 8%;text-align:center;background:rgba(0,0,0,.5);border-top:1px solid rgba(120,80,255,.1);margin-top:50px}
+    footer p{color:#666}
+  </style>
+</head>
+<body>
+<canvas id="particle"></canvas>
+<div class="light" id="light"></div>
+
+<nav>
+  <div class="logo">昆数星启</div>
+  <div class="nav-links">
+    <a href="#home">首页</a>
+    <a href="#project">项目</a>
+    <a href="#data">实力</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <h1>数据觉醒 指控未来</h1>
+  <p>Data  	Awakens 	 Intelligence 	 Shapes 	 the  	Future</p>
+  <a href="#contact" class="btn">立即咨询</a>
+</section>
+
+<section class="section" id="project">
+  <div class="section-title">
+    <h2>核心项目</h2>
+    <p>深耕数字科技领域，打造多款行业领先产品与解决方案，满足不同场景下的数字化需求</p>
+  </div>
+  <div class="project-box">
+    <div class="project-card">
+      <h3>智能数据分析平台</h3>
+      <p>依托大数据与AI算法，实现数据实时采集、深度分析、可视化呈现，助力企业精准决策，提升运营效率。</p>
+    </div>
+    <div class="project-card">
+      <h3>企业数字化转型</h3>
+      <p>为各行业企业提供定制化数字化转型方案，覆盖流程重构、系统搭建、技术赋能、人员培训全流程服务。</p>
+    </div>
+    <div class="project-card">
+      <h3>AI智能应用开发</h3>
+      <p>专注人工智能应用研发，打造智能交互、自动化运维、智能识别等多元化AI产品，解锁科技新体验。</p>
+    </div>
+    <div class="project-card">
+      <h3>云计算与大数据服务</h3>
+      <p>提供安全稳定的云服务架构搭建、数据存储、数据治理等一站式技术支撑，保障业务高效运行。</p>
+    </div>
+    <div class="project-card">
+      <h3>工业互联网解决方案</h3>
+      <p>面向制造业实现设备互联、生产监控、质量追溯、能耗管理，推动智能制造落地。</p>
+    </div>
+    <div class="project-card">
+      <h3>信息安全技术服务</h3>
+      <p>构建全方位网络安全防护体系，提供漏洞检测、安全加固、应急响应等专业技术保障。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="data">
+  <div class="section-title">
+    <h2>企业实力</h2>
+    <p>用数据见证发展，以实力铸就口碑</p>
+  </div>
+  <div class="data-box">
+    <div class="data-item">
+      <h3>126+</h3>
+      <p>合作企业</p>
+    </div>
+    <div class="data-item">
+      <h3>58+</h3>
+      <p>核心专利</p>
+    </div>
+    <div class="data-item">
+      <h3>236+</h3>
+      <p>落地项目</p>
+    </div>
+    <div class="data-item">
+      <h3>68+</h3>
+      <p>技术人员</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-title">
+    <h2>关于昆数星启</h2>
+  </div>
+  <div class="about-text">
+    <p>昆数星启是一家专注于大数据、人工智能、企业数字化转型的高新技术企业，致力于用科技为企业创造价值。</p>
+    <p>公司汇聚了一批来自互联网、智能制造、信息安全领域的专业人才，拥有成熟的研发体系与丰富的项目落地经验，已为金融、制造、政务、医疗等多个行业提供数字化解决方案。</p>
+    <p>我们坚持以客户需求为导向，以技术创新为驱动，持续优化产品与服务，助力更多企业实现数字化、智能化升级。</p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-title">
+    <h2>联系我们</h2>
+    <p>欢迎商务合作、技术咨询、项目洽谈</p>
+  </div>
+  <form class="contact-form">
+    <div class="form-group">
+      <input type="text" placeholder="您的姓名">
+    </div>
+    <div class="form-group">
+      <input type="tel" placeholder="联系电话">
+    </div>
+    <div class="form-group">
+      <input type="email" placeholder="电子邮箱">
+    </div>
+    <div class="form-group">
+      <textarea placeholder="请输入您的需求或留言"></textarea>
+    </div>
+    <button class="btn" style="width:100%">提交</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 昆数星启 版权所有 | 数据驱动未来 · 科技成就价值</p>
+</footer>
+
+<script>
+  const light=document.getElementById('light');
+  document.addEventListener('mousemove',e=>{light.style.left=e.clientX+'px';light.style.top=e.clientY+'px'})
+  
+  const canvas=document.getElementById('particle');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  
+  class Particle{
+    constructor(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*1.5+0.5;this.speedX=Math.random()*0.6-0.3;this.speedY=Math.random()*0.6-0.3}
+    update(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.width)this.speedX*=-1;if(this.y<0||this.y>canvas.height)this.speedY*=-1}
+    draw(){ctx.fillStyle='rgba(130,100,255,0.3)';ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill()}
+  }
+  
+  const particles=Array.from({length:150},()=>new Particle());
+  function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw()});requestAnimationFrame(animate)}
+  animate()
+  
+  window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight})
+</script>
+</body>
+</html>
